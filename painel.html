@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+<meta charset="UTF-8">
+<title>Sistema</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="menu">
+
+<h2>Sistema</h2>
+
+<ul>
+<li>Dashboard</li>
+<li>Clientes</li>
+<li>Produtos</li>
+<li>Pedidos</li>
+<li>Relatórios</li>
+</ul>
+
+<button onclick="sair()">Sair</button>
+
+</div>
+
+<div class="conteudo">
+
+<h1>Dashboard</h1>
+
+<hr>
+
+<h2>Cadastro de Cliente</h2>
+
+<input id="c_nome" placeholder="Nome">
+<input id="c_tel" placeholder="Telefone">
+<input id="c_doc" placeholder="CPF/CNPJ">
+<input id="c_end" placeholder="Endereço">
+<input id="c_bairro" placeholder="Bairro">
+<input id="c_cidade" placeholder="Cidade">
+<input id="c_obs" placeholder="Observação">
+
+<button onclick="salvarCliente()">Salvar Cliente</button>
+
+<hr>
+
+<h2>Cadastro de Produto</h2>
+
+<input id="p_nome" placeholder="Nome do Produto">
+<input id="p_cat" placeholder="Categoria">
+<input id="p_preco" placeholder="Preço">
+<input id="p_estoque" placeholder="Estoque">
+<input id="p_obs" placeholder="Observação">
+
+<button onclick="salvarProduto()">Salvar Produto</button>
+
+<hr>
+
+<h2>Novo Pedido</h2>
+
+<input id="ped_tel" placeholder="Telefone do Cliente">
+<input id="ped_prod" placeholder="Produto">
+<input id="ped_qtd" placeholder="Quantidade">
+<input id="ped_total" placeholder="Valor Total">
+
+<button onclick="salvarPedido()">Salvar Pedido</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* PROTEÇÃO */
+if(localStorage.getItem("logado") !== "sim"){
+window.location.href = "index.html"
+}
+
+/* SAIR */
+function sair(){
+localStorage.removeItem("logado")
+window.location.href = "index.html"
+}
+
+/* CLIENTES */
+function salvarCliente(){
+
+let cliente = {
+nome: c_nome.value,
+tel: c_tel.value,
+doc: c_doc.value,
+end: c_end.value,
+bairro: c_bairro.value,
+cidade: c_cidade.value,
+obs: c_obs.value
+}
+
+let lista = JSON.parse(localStorage.getItem("clientes")) || []
+
+lista.push(cliente)
+
+localStorage.setItem("clientes", JSON.stringify(lista))
+
+alert("Cliente salvo!")
+
+console.log(lista)
+}
+
+/* PRODUTOS */
+function salvarProduto(){
+
+let produto = {
+nome: p_nome.value,
+cat: p_cat.value,
+preco: p_preco.value,
+estoque: p_estoque.value,
+obs: p_obs.value
+}
+
+let lista = JSON.parse(localStorage.getItem("produtos")) || []
+
+lista.push(produto)
+
+localStorage.setItem("produtos", JSON.stringify(lista))
+
+alert("Produto salvo!")
+
+console.log(lista)
+}
+
+/* PEDIDOS */
+function salvarPedido(){
+
+let pedido = {
+tel: ped_tel.value,
+produto: ped_prod.value,
+qtd: ped_qtd.value,
+total: ped_total.value
+}
+
+let lista = JSON.parse(localStorage.getItem("pedidos")) || []
+
+lista.push(pedido)
+
+localStorage.setItem("pedidos", JSON.stringify(lista))
+
+alert("Pedido salvo!")
+
+console.log(lista)
+}
+
+</script>
+
+</body>
+
+</html>
